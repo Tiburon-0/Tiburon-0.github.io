@@ -148,6 +148,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justif
 footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--ink)}
 
+/* floating "Ask my résumé" button */
+[hidden]{display:none!important}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 18px;border-radius:999px;background:var(--hi);color:#03140d;font-weight:700;text-decoration:none;box-shadow:0 14px 36px rgba(0,0,0,.55);transition:transform .25s,opacity .25s}
+.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(92,255,181,.55);animation:halo 2.4s infinite}
+.fab:hover{transform:translateY(-3px)}
+.fab svg{width:22px;height:22px;flex:none}
+.fab.off{opacity:0;pointer-events:none;transform:translateY(12px)}
+@keyframes halo{70%{box-shadow:0 0 0 14px rgba(92,255,181,0)}100%{box-shadow:0 0 0 0 rgba(92,255,181,0)}}
+.links .ai{color:var(--hi)}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -157,7 +167,7 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <a class="me" href="#top"><img src="assets/favicon.png" alt=""><span>Terry Lee Harris III</span></a>
     <div class="links">
-      <a href="#work">Work</a><a href="#process">Process</a><a href="#ai">LLMs</a><a href="#experience">Experience</a><a class="cv" href="resume.html">Résumé</a>
+      <a href="#work">Work</a><a href="#process">Process</a><a href="#ai">LLMs</a><a href="#experience">Experience</a><a class="ai askto" href="#ask" hidden>Ask AI</a><a class="cv" href="resume.html">Résumé</a>
     </div>
   </div>
 </nav>
@@ -171,6 +181,7 @@ footer a{color:var(--ink)}
       <p class="lede">Before grad school, I was an <b>Intelligence Specialist</b> and <b>Investigative Analyst</b>, making determinations on about 100K cases a year at the Department of Homeland Security. Now I'm finishing an M.S. in Applied Data Science &amp; AI at the University of Denver, turning that casework instinct into models.</p>
       <div class="cta">
         <a class="btn solid" href="#work">See the work</a>
+        <a class="btn ghost askto" href="#ask" hidden>Ask my résumé</a>
         <a class="btn ghost" href="resume.html">Read my résumé</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/terry-h-4521b4168/" rel="noopener">LinkedIn</a>
       </div>
@@ -257,6 +268,8 @@ footer a{color:var(--ink)}
   </div>
 </footer>
 
+<a class="fab askto" id="fab" href="#ask" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Ask my résumé</a>
+
 <script src="assets/profile.js"></script>
 <script>
 {
@@ -309,6 +322,12 @@ size(); if (still) { for (let k = 0; k < 60; k++) frame(k * 100); } else request
 /* ask my résumé: shown only once a chat endpoint is configured in assets/profile.js */
 if (S.chatUrl) {
   $("ask").hidden = false;
+  for (const a of document.querySelectorAll(".askto")) {
+    a.hidden = false;
+    a.addEventListener("click", () => setTimeout(() => $("qin").focus({preventScroll: true}), 500));
+  }
+  const fo = new IntersectionObserver(e => $("fab").classList.toggle("off", e[0].isIntersecting), {threshold: .3});
+  fo.observe($("ask"));
   const log = $("log"), hist = [];
   const add = (who, text) => { const d = document.createElement("div"); d.className = "msg " + who; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; };
   add("a", "Hi, I'm Terry's résumé assistant. Ask about his ML projects, experience or skills.");
