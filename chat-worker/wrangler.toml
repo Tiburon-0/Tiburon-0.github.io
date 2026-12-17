@@ -1,0 +1,7 @@
+name = "ask-terry"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+MODEL = "openai/gpt-4o-mini"
+# The API key is a secret, never put it here: run `npx wrangler secret put OPENROUTER_API_KEY`

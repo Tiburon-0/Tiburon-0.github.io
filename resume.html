@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terry Lee Harris III résumé</title>
+<meta name="description" content="Résumé of Terry Lee Harris III: machine learning, fraud analytics, M.S. Applied Data Science & AI.">
+<meta property="og:image" content="https://tiburon-0.github.io/assets/og.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04110d;--ink:#10201a;--mute:#4b6158;--rule:#cfe3d9;--acc:#0f7a55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);font:15px/1.5 "Inter",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto;padding:16px max(16px,3vw)}
+.bar a,.bar button{font:600 15px "Inter",sans-serif;color:#eaf7f1;text-decoration:none;background:none;border:1px solid #7fe0b8;border-radius:999px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.bar button{background:#5cffb5;color:#03140d;border-color:#5cffb5}
+.bar a:focus-visible,.bar button:focus-visible{outline:2px solid #5cffb5;outline-offset:3px}
+main{max-width:900px;margin:0 auto 48px;background:#fff;border-radius:18px;padding:clamp(22px,5vw,56px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+header{display:flex;gap:20px;align-items:center;border-bottom:3px solid var(--acc);padding-bottom:18px}
+header img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+h1{font:800 clamp(28px,4vw,38px)/1.05 "Sora",sans-serif;margin:0;letter-spacing:-.02em}
+.contact{color:var(--mute);margin-top:6px;font-size:14px}
+.contact a{color:var(--acc)}
+h2{font:700 15px "Sora",sans-serif;color:var(--acc);margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:12px}
+.row b{font-weight:600}
+.row i{color:var(--mute);font-style:normal}
+.row .d{color:var(--mute);font-size:14px;white-space:nowrap}
+ul{margin:4px 0 0;padding-left:18px}
+li{margin-top:3px}
+.stack{color:var(--mute);font-size:14px;margin-top:3px}
+.skills p{margin:6px 0 0}
+@media(max-width:560px){header{flex-direction:column;align-items:flex-start}}
+@media print{
+  @page{size:letter;margin:.45in}
+  body{background:#fff;font-size:10pt}
+  .bar{display:none}
+  main{box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none}
+  header img{width:64px;height:64px}
+  h2{margin-top:14px;break-after:avoid}
+  .job,.proj{break-inside:avoid}
+  a{color:var(--ink);text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← Back to site</a><button type="button" id="pdf">Save as PDF</button></div>
+<main>
+  <header>
+    <img src="assets/favicon.png" alt="">
+    <div>
+      <h1>Terry Lee Harris III</h1>
+      <div class="contact" id="contact"></div>
+    </div>
+  </header>
+  <h2>Education</h2><div id="edu"></div>
+  <h2>Certifications</h2><div id="certs"></div>
+  <h2>Professional experience</h2><div id="jobs"></div>
+  <h2>Research &amp; projects</h2><div id="projects"></div>
+  <h2>Technical skills</h2><div class="skills" id="skills"></div>
+</main>
+<script src="assets/profile.js"></script>
+<script>
+{
+const P = window.PROFILE, L = P.links;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+const row = (b, i, d) => `<div class="row"><span><b>${esc(b)}</b> · <i>${esc(i)}</i></span><span class="d">${esc(d)}</span></div>`;
+
+$("contact").innerHTML = `${esc(P.location)} · ${esc(P.clearance)}<br><a href="mailto:${esc(L.email)}">${esc(L.email)}</a> · <a href="${esc(L.linkedin)}">LinkedIn</a> · <a href="${esc(L.github)}">GitHub</a> · <a href="https://tiburon-0.github.io">tiburon-0.github.io</a>`;
+$("edu").innerHTML = P.education.map(e => row(e.degree, e.school, e.dates) + li(e.points)).join("");
+$("certs").innerHTML = P.certs.map(c => row(c.name, c.org, c.date) + `<div class="stack">${esc(c.skills)}</div>`).join("");
+$("jobs").innerHTML = P.experience.map(j => `<div class="job">${row(j.role, j.org, j.dates)}${li(j.points)}</div>`).join("");
+$("projects").innerHTML = P.projects.filter(p => p.id !== "copilot").map(p =>
+  `<div class="proj">${row(p.title, p.kind, "")}${li([p.metric + " " + p.label, p.text])}<div class="stack">Stack: ${esc(p.stack.join(", "))}</div></div>`).join("");
+$("skills").innerHTML = Object.entries(P.skills).map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("");
+$("pdf").addEventListener("click", () => print());
+}
+</script>
+</body>
+</html>
