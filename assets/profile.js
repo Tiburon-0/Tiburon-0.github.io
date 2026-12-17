@@ -76,10 +76,7 @@ window.PROFILE = {
       stack: ["Chroma", "OpenAI embeddings", "Gradio", "Plotly"], url: "https://github.com/Tiburon-0/diritti" },
     { id: "lora", track: "ai", kind: "Parameter-efficient fine-tuning", title: "ELECTRA + LoRA on Banking77", metric: "0.828", label: "test F1 on 77 intents, training under 1% of weights",
       text: "Fine-tuned ELECTRA with LoRA adapters on attention projections to route online-banking support queries into 77 intents. Every run tracked in Weights & Biases, with one-variable ablations on learning rate and rank. With Zach Baca.",
-      stack: ["Hugging Face", "PEFT", "W&B", "PyTorch"], url: "https://tiburon-0.github.io/#ai" },
-    { id: "copilot", track: "ai", kind: "Capstone, in progress", title: "Tiburón FinCrime Copilot", metric: "Mar 2027", label: "target finish, at graduation",
-      text: "My capstone: machine learning for financial crime, built in the open, with a learning log for every session.",
-      stack: ["Python", "ML", "LLMs"], url: "https://github.com/Tiburon-0/tiburon-fincrime-copilot" }
+      stack: ["Hugging Face", "PEFT", "W&B", "PyTorch"], url: "https://tiburon-0.github.io/#ai" }
   ],
 
   // How I build models: each step points at the project where I did it.

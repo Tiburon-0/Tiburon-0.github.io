@@ -74,7 +74,7 @@ $("contact").innerHTML = `${esc(P.location)} · ${esc(P.clearance)}<br><a href="
 $("edu").innerHTML = P.education.map(e => row(e.degree, e.school, e.dates) + li(e.points)).join("");
 $("certs").innerHTML = P.certs.map(c => row(c.name, c.org, c.date) + `<div class="stack">${esc(c.skills)}</div>`).join("");
 $("jobs").innerHTML = P.experience.map(j => `<div class="job">${row(j.role, j.org, j.dates)}${li(j.points)}</div>`).join("");
-$("projects").innerHTML = P.projects.filter(p => p.id !== "copilot").map(p =>
+$("projects").innerHTML = P.projects.map(p =>
   `<div class="proj">${row(p.title, p.kind, "")}${li([p.metric + " " + p.label, p.text])}<div class="stack">Stack: ${esc(p.stack.join(", "))}</div></div>`).join("");
 $("skills").innerHTML = Object.entries(P.skills).map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("");
 $("pdf").addEventListener("click", () => print());
