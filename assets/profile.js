@@ -3,7 +3,7 @@
 // so anything you change here changes what the bot knows.
 window.SITE = {
   // Paste your deployed Cloudflare Worker URL here to switch the chat on (see chat-worker/README.md).
-  chatUrl: ""
+  chatUrl: "https://ask-terry.tiburon-0.workers.dev"
 };
 
 window.PROFILE = {
